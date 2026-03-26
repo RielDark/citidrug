@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Citidrug 2-in-1 Drugstore — Generics & Branded Medicines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --blue:       #1A3AD4;
+  --blue-dark:  #1230AA;
+  --blue-deep:  #0D1F7A;
+  --blue-light: #EBF0FF;
+  --blue-mid:   #C7D2FE;
+  --cyan:       #00B4D8;
+  --cyan-dark:  #0090AF;
+  --cyan-light: #E0F7FD;
+  --red:        #E0302E;
+  --red-dark:   #B82220;
+  --red-light:  #FFF0F0;
+  --dark:       #0F172A;
+  --body:       #334155;
+  --muted:      #64748B;
+  --hint:       #94A3B8;
+  --bg:         #FFFFFF;
+  --soft:       #F8FAFF;
+  --border:     #E2E8F0;
+  --border-b:   #C7D2FE;
+  --sh-sm: 0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.04);
+  --sh-md: 0 4px 16px rgba(26,58,212,0.12);
+  --sh-lg: 0 12px 40px rgba(26,58,212,0.16);
+  --r:    12px;
+  --rsm:  8px;
+  --rlg:  20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:var(--dark);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.container{max-width:1140px;margin:0 auto;padding:0 28px}
+.section{padding:88px 0}
+.bg-soft{background:var(--soft)}
+
+/* TYPOGRAPHY */
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.eyebrow::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:2px;flex-shrink:0}
+h1.display{font-family:'Instrument Serif',serif;font-size:clamp(38px,5.5vw,66px);font-weight:400;line-height:1.06;color:#fff;letter-spacing:-.02em}
+h1.display em{font-style:italic;color:#93C5FD}
+h2.title{font-family:'Instrument Serif',serif;font-size:clamp(26px,3.5vw,38px);font-weight:400;line-height:1.2;color:var(--dark);letter-spacing:-.01em;margin-bottom:14px}
+.lead{font-size:16px;color:var(--body);line-height:1.75;max-width:520px;margin-bottom:32px}
+.lead-w{font-size:16px;color:rgba(255,255,255,.78);line-height:1.75;margin-bottom:28px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-size:15px;font-weight:700;border:none;transition:all .2s;cursor:pointer;white-space:nowrap}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(26,58,212,.35)}
+.btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,58,212,.40)}
+.btn-cyan{background:var(--cyan);color:#fff;box-shadow:0 4px 16px rgba(0,180,216,.35)}
+.btn-cyan:hover{background:var(--cyan-dark);transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 4px 16px rgba(224,48,46,.35)}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.32);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6)}
+.btn-out{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn-out:hover{background:var(--blue);color:#fff}
+.btn-sm{padding:9px 18px;font-size:14px}
+.btn-full{width:100%;justify-content:center}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+
+/* API BAR */
+#api-bar{background:#FFFBEB;border-bottom:1.5px solid #FDE68A;padding:10px 0;position:fixed;top:0;left:0;right:0;z-index:1001}
+.api-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.api-lbl{font-size:13px;font-weight:600;color:#78350F}
+.api-lbl.ok{color:#14532D}
+.api-inp{flex:1;min-width:260px;max-width:380px;padding:8px 14px;border:1.5px solid #FCD34D;border-radius:var(--rsm);font-size:13px;background:#fff;outline:none;color:var(--dark)}
+.api-inp:focus{border-color:var(--blue)}
+.api-save{padding:8px 18px;background:var(--blue);color:#fff;border:none;border-radius:var(--rsm);font-size:13px;font-weight:700;cursor:pointer}
+.api-save:hover{background:var(--blue-dark)}
+.api-note{font-size:12px;color:#92400E}
+.api-note a{color:var(--blue);font-weight:600}
+
+/* NAVBAR */
+.navbar{position:fixed;top:46px;left:0;right:0;z-index:999;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);transition:box-shadow .2s}
+.navbar.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:24px}
+.nav-logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-box{background:var(--blue);border-radius:10px;width:46px;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.logo-box span{font-size:10px;font-weight:800;color:#fff;letter-spacing:.04em;line-height:1.2;text-align:center}
+.logo-text{display:flex;flex-direction:column;gap:3px}
+.logo-name{font-size:18px;font-weight:800;color:var(--dark);letter-spacing:-.02em;line-height:1}
+.logo-name b{color:var(--blue)}
+.logo-tags{display:flex;gap:4px}
+.tag-g{background:var(--cyan);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:.06em}
+.tag-b{background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:.06em}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:14px;font-weight:600;color:var(--body);transition:color .15s}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.chat-chip{display:flex;align-items:center;gap:7px;padding:9px 18px;background:var(--blue);color:#fff;border-radius:50px;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:all .2s}
+.chat-chip:hover{background:var(--blue-dark);transform:scale(1.02)}
+.dot{width:7px;height:7px;background:#4ADE80;border-radius:50%;animation:blink 1.4s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.burger{display:none;background:none;border:none;padding:6px;flex-direction:column;gap:5px}
+.burger span{width:22px;height:2px;background:var(--dark);border-radius:2px;display:block}
+
+/* HERO */
+.hero{background:linear-gradient(140deg,#0A1A7A 0%,#1A3AD4 60%,#1E4DE8 100%);min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:116px}
+.hero-g1{position:absolute;top:-15%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,180,216,.25) 0%,transparent 65%);pointer-events:none}
+.hero-g2{position:absolute;bottom:-20%;left:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(224,48,46,.15) 0%,transparent 65%);pointer-events:none}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero-inner{position:relative;z-index:1;padding:72px 0 80px;width:100%}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:600;padding:6px 16px;border-radius:50px;margin-bottom:24px;backdrop-filter:blur(8px)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hero-stats{display:flex;gap:36px;margin-top:44px;padding-top:32px;border-top:1px solid rgba(255,255,255,.18)}
+.stat-n{font-family:'Instrument Serif',serif;font-size:30px;color:#93C5FD;line-height:1;margin-bottom:4px}
+.stat-l{font-size:13px;color:rgba(255,255,255,.6);font-weight:500}
+
+/* HERO CARD */
+.hero-card{background:rgba(255,255,255,.10);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.20);border-radius:var(--rlg);padding:32px}
+.hcard-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.hero-row{display:flex;gap:10px;margin-bottom:14px}
+.hero-inp{flex:1;padding:13px 18px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);border-radius:var(--rsm);color:#fff;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .18s}
+.hero-inp::placeholder{color:rgba(255,255,255,.5)}
+.hero-inp:focus{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.18)}
+.hero-go{padding:13px 20px;background:var(--cyan);color:#fff;border:none;border-radius:var(--rsm);font-size:15px;font-weight:700;cursor:pointer;transition:background .18s;flex-shrink:0}
+.hero-go:hover{background:var(--cyan-dark)}
+.qpills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qp{padding:6px 14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.92);border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s}
+.qp:hover{background:rgba(255,255,255,.25);color:#fff}
+#hero-result{display:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:var(--rsm);padding:16px;font-size:14px;color:rgba(255,255,255,.92);line-height:1.7;max-height:180px;overflow-y:auto}
+
+/* TICKER */
+.ticker{background:var(--blue);padding:14px 0;overflow:hidden;border-top:3px solid var(--cyan)}
+.ticker-track{display:flex;gap:52px;white-space:nowrap;animation:ticker 25s linear infinite}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:rgba(255,255,255,.92);flex-shrink:0}
+.tick-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;flex-shrink:0}
+
+/* CARD */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--rlg);box-shadow:var(--sh-sm);overflow:hidden}
+.card-head{padding:18px 24px;display:flex;align-items:center;gap:12px}
+.card-head-blue{background:var(--blue)}
+.card-head-red{background:var(--red)}
+.card-head-dark{background:var(--dark)}
+.card-head-title{font-size:16px;font-weight:700;color:#fff}
+.card-head-icon{font-size:20px}
+.card-body{padding:24px}
+
+/* FEATURE LIST */
+.feat-list{display:flex;flex-direction:column;gap:20px}
+.feat-item{display:flex;gap:16px;align-items:flex-start}
+.feat-icon{width:46px;height:46px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.fi-blue{background:var(--blue-light)}
+.fi-cyan{background:var(--cyan-light)}
+.fi-red{background:var(--red-light)}
+.fi-grn{background:#F0FDF4}
+.feat-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:3px}
+.feat-desc{font-size:14px;color:var(--muted);line-height:1.55}
+
+/* INPUTS */
+.inp{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--rsm);font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--dark);background:#fff;outline:none;transition:border-color .18s,box-shadow .18s}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,58,212,.10)}
+.inp::placeholder{color:var(--hint)}
+.lbl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:7px}
+
+/* RESULT AREA */
+.result-box{background:var(--soft);border:1px solid var(--border);border-radius:var(--rsm);padding:18px;min-height:110px;font-size:15px;line-height:1.75;color:var(--body);white-space:pre-wrap}
+.loading-row{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.spinner{width:20px;height:20px;border:2.5px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{margin-top:14px;padding:12px 16px;border-radius:var(--rsm);font-size:13px;line-height:1.55;font-weight:500}
+.n-warn{background:#FFFBEB;border-left:3px solid #F59E0B;color:#78350F}
+.n-safe{background:#F0FDF4;border-left:3px solid #22C55E;color:#14532D}
+.n-danger{background:var(--red-light);border-left:3px solid var(--red);color:#7F1D1D}
+
+/* SEARCH SECTION */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.search-row{display:flex;gap:10px;margin-bottom:16px}
+.dpills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dp{padding:6px 14px;background:var(--blue-light);color:var(--blue);border:1px solid var(--border-b);border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s}
+.dp:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* INTERACTION */
+.drug-rows{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.drug-row-wrap{display:flex;gap:8px;align-items:center}
+.drug-row-wrap .inp{flex:1}
+.icon-btn{width:40px;height:40px;border-radius:var(--rsm);border:none;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0;transition:all .18s}
+.ib-add{background:var(--blue-light);color:var(--blue);border:1.5px dashed var(--border-b)}
+.ib-add:hover{background:var(--blue);color:#fff;border-style:solid}
+.ib-del{background:var(--red-light);color:var(--red)}
+.ib-del:hover{background:var(--red);color:#fff}
+#interact-out{display:none;margin-bottom:0}
+.res-safe{background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:var(--rsm);padding:18px;color:#14532D;font-size:14px;line-height:1.75;white-space:pre-wrap}
+.res-danger{background:var(--red-light);border:1.5px solid #FCA5A5;border-radius:var(--rsm);padding:18px;color:#7F1D1D;font-size:14px;line-height:1.75;white-space:pre-wrap}
+
+/* INVOICE */
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column}
+.items-head{display:grid;grid-template-columns:2.5fr 1fr 1.2fr 36px;gap:8px;padding:0 0 8px;border-bottom:1.5px solid var(--border);margin-bottom:10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.item-row{display:grid;grid-template-columns:2.5fr 1fr 1.2fr 36px;gap:8px;margin-bottom:8px;align-items:center}
+.item-row .inp{padding:9px 12px;font-size:14px}
+.del-btn{width:32px;height:32px;border-radius:50%;background:var(--red-light);color:var(--red);border:none;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .18s}
+.del-btn:hover{background:var(--red);color:#fff}
+.add-item-btn{background:none;border:1.5px dashed var(--border-b);border-radius:var(--rsm);padding:9px 16px;color:var(--blue);font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:8px;transition:all .18s}
+.add-item-btn:hover{background:var(--blue-light);border-style:solid}
+.total-bar{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;border-radius:var(--rsm);padding:16px 20px;margin:16px 0}
+.total-lbl{font-size:15px;font-weight:600}
+.total-val{font-family:'Instrument Serif',serif;font-size:28px}
+
+/* INVOICE PREVIEW */
+#inv-preview{background:#fff;border:1px solid var(--border);border-radius:var(--rlg);box-shadow:var(--sh-md);overflow:hidden}
+.inv-inner{padding:36px}
+.inv-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;padding-bottom:20px;border-bottom:2px solid var(--blue)}
+.inv-bname{font-family:'Instrument Serif',serif;font-size:22px;color:var(--blue);line-height:1;margin-bottom:4px}
+.inv-bsub{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.inv-stamp{background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:8px 20px;border-radius:var(--rsm)}
+.inv-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.im-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--hint);margin-bottom:2px}
+.im-val{font-size:14px;font-weight:600;color:var(--dark)}
+table.inv-tbl{width:100%;border-collapse:collapse;margin-bottom:18px}
+.inv-tbl th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:8px 0;border-bottom:1.5px solid var(--border)}
+.inv-tbl td{padding:9px 0;font-size:14px;color:var(--body);border-bottom:1px solid var(--soft)}
+.inv-sum{background:var(--soft);border-radius:var(--rsm);padding:14px 18px;margin-bottom:14px}
+.is-row{display:flex;justify-content:space-between;font-size:14px;color:var(--body);padding:3px 0}
+.is-total{display:flex;justify-content:space-between;padding-top:10px;margin-top:8px;border-top:1.5px solid var(--border);font-size:16px;font-weight:700;color:var(--blue)}
+.inv-foot{text-align:center;font-size:12px;color:var(--hint);padding-top:14px;border-top:1px dashed var(--border)}
+.inv-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;text-align:center}
+.inv-ph-icon{font-size:48px;margin-bottom:14px}
+.inv-ph-title{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.inv-ph-sub{font-size:14px;color:var(--muted)}
+
+/* CONTACT */
+.contact-bg{background:#0D1F7A}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.contact-title{font-family:'Instrument Serif',serif;font-size:clamp(26px,3.5vw,38px);color:#fff;line-height:1.2;margin-bottom:14px}
+.contact-cards{display:flex;flex-direction:column;gap:12px}
+.contact-card{display:flex;align-items:center;gap:16px;padding:18px 20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:var(--r);color:#fff;transition:all .2s;cursor:pointer}
+.contact-card:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+.c-icon{width:46px;height:46px;border-radius:var(--rsm);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.c-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:2px}
+.c-sub{font-size:13px;color:rgba(255,255,255,.55)}
+.big-chat{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px;background:var(--cyan);color:#fff;border:none;border-radius:var(--r);font-size:17px;font-weight:700;cursor:pointer;margin-bottom:14px;box-shadow:0 6px 24px rgba(0,180,216,.40);transition:all .2s;animation:cpulse 2.4s infinite}
+.big-chat:hover{background:var(--cyan-dark);animation:none;transform:translateY(-2px)}
+@keyframes cpulse{0%,100%{box-shadow:0 6px 24px rgba(0,180,216,.40)}50%{box-shadow:0 6px 36px rgba(0,180,216,.65)}}
+.store-info{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.si{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.65);font-weight:500}
+
+/* FOOTER */
+footer{background:#060E3C;padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.fbrand{font-family:'Instrument Serif',serif;font-size:22px;color:#fff;margin-bottom:10px}
+.fdesc{font-size:14px;color:rgba(255,255,255,.42);line-height:1.65;max-width:260px}
+.fcol-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.35);margin-bottom:18px}
+.fcol-links{display:flex;flex-direction:column;gap:11px;list-style:none}
+.fcol-links a{font-size:14px;color:rgba(255,255,255,.55);transition:color .15s;font-weight:500}
+.fcol-links a:hover{color:#93C5FD}
+.footer-bottom{padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ft{font-size:13px;color:rgba(255,255,255,.28)}
+.disclaimer{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--rsm);padding:16px 20px;font-size:12.5px;color:rgba(255,255,255,.38);line-height:1.65;margin-bottom:28px}
+.disclaimer strong{color:rgba(255,255,255,.55)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-grid,.two-col,.inv-grid,.contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .burger{display:flex}
+}
+@media(max-width:600px){
+  .footer-grid{grid-template-columns:1fr}
+  .fg2{grid-template-columns:1fr}
+  .inv-meta{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .section{padding:64px 0}
+}
+@media print{body>*{display:none!important}#inv-preview{display:block!important;box-shadow:none!important;border:none!important}}
+</style>
+</head>
+<body>
+
+<!-- API BAR -->
+<div id="api-bar">
+  <div class="container">
+    <div class="api-row">
+      <span class="api-lbl" id="api-status">⚠️ Enter your Anthropic API key to activate AI features:</span>
+      <input type="password" class="api-inp" id="api-key-input" placeholder="sk-ant-api03-..." autocomplete="off"/>
+      <button class="api-save" onclick="saveKey()">Save Key</button>
+      <span class="api-note">Stored in your browser only &nbsp;·&nbsp; <a href="https://console.anthropic.com" target="_blank">Get free key →</a></span><button onclick="document.getElementById('api-bar').style.display='none'" style="margin-left:auto;background:none;border:none;font-size:20px;color:#92400E;cursor:pointer;line-height:1;padding:0 4px" title="Close">×</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <!--
+          TO ADD YOUR REAL LOGO:
+          1. Save your logo as "logo.png" in the same folder as this file
+          2. Replace the .logo-box div below with:
+             <img src="logo.png" style="height:46px;width:auto;object-fit:contain;border-radius:10px">
+        -->
+        <div class="logo-box"><span>CITI<br>DRUG</span></div>
+        <div class="logo-text">
+          <div class="logo-name">CITIDRUG <b>2-IN-1</b></div>
+          <div class="logo-tags">
+            <span class="tag-g">GENERICS</span>
+            <span class="tag-b">BRANDED</span>
+          </div>
+        </div>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#search">Drug Search</a></li>
+        <li><a href="#interaction">Interaction Checker</a></li>
+        <li><a href="#invoice">Invoice</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="chat-chip" onclick="openChat()"><div class="dot"></div>Chat with Pharmacist</button>
+        <button class="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-g1"></div><div class="hero-g2"></div><div class="hero-dots"></div>
+  <div class="container hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-chip"><div class="dot"></div>Pharmacist available now</div>
+        <h1 class="display" style="margin-top:4px">Generics &amp;<br><em>Branded</em> medicines,<br>online 24/7</h1>
+        <p class="lead-w" style="margin-top:20px">Search any medicine, check drug interactions, get instant AI answers, and chat with a real pharmacist — Citidrug 2-in-1, always at your service.</p>
+        <div class="hero-btns">
+          <a href="#search" class="btn btn-cyan">🔍 Search a Medicine</a>
+          <a href="#contact" class="btn btn-ghost">💬 Talk to Pharmacist</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-n">5,000+</div><div class="stat-l">Medicines listed</div></div>
+          <div><div class="stat-n">24/7</div><div class="stat-l">AI support</div></div>
+          <div><div class="stat-n">Free</div><div class="stat-l">Always free</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card">
+          <div class="hcard-title">🤖 Quick AI Drug Lookup</div>
+          <div class="hero-row">
+            <input type="text" class="hero-inp" id="hero-q" placeholder="e.g. Biogesic, Amoxicillin..." onkeydown="if(event.key==='Enter')heroSearch()"/>
+            <button class="hero-go" onclick="heroSearch()">Go →</button>
+          </div>
+          <div class="qpills">
+            <button class="qp" onclick="heroSet('Biogesic')">Biogesic</button>
+            <button class="qp" onclick="heroSet('Amoxicillin')">Amoxicillin</button>
+            <button class="qp" onclick="heroSet('Losartan')">Losartan</button>
+            <button class="qp" onclick="heroSet('Metformin')">Metformin</button>
+            <button class="qp" onclick="heroSet('Cetirizine')">Cetirizine</button>
+          </div>
+          <div id="hero-result"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick"><span class="tick-dot"></span>AI-powered drug search</span>
+    <span class="tick"><span class="tick-dot"></span>Drug interaction checker</span>
+    <span class="tick"><span class="tick-dot"></span>Instant invoice generator</span>
+    <span class="tick"><span class="tick-dot"></span>Live pharmacist chat</span>
+    <span class="tick"><span class="tick-dot"></span>Works on mobile</span>
+    <span class="tick"><span class="tick-dot"></span>100% free to use</span>
+    <span class="tick"><span class="tick-dot"></span>Generics &amp; Branded</span>
+    <span class="tick"><span class="tick-dot"></span>5,000+ medicines</span>
+    <span class="tick"><span class="tick-dot"></span>AI-powered drug search</span>
+    <span class="tick"><span class="tick-dot"></span>Drug interaction checker</span>
+    <span class="tick"><span class="tick-dot"></span>Instant invoice generator</span>
+    <span class="tick"><span class="tick-dot"></span>Live pharmacist chat</span>
+    <span class="tick"><span class="tick-dot"></span>Works on mobile</span>
+    <span class="tick"><span class="tick-dot"></span>100% free to use</span>
+    <span class="tick"><span class="tick-dot"></span>Generics &amp; Branded</span>
+    <span class="tick"><span class="tick-dot"></span>5,000+ medicines</span>
+  </div>
+</div>
+
+<!-- DRUG SEARCH -->
+<section class="section" id="search">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">Feature 01</div>
+        <h2 class="title">AI-powered drug search</h2>
+        <p class="lead">Type any medicine name and our AI gives you the price, dosage, uses, side effects, and warnings — in plain Filipino-friendly language.</p>
+        <div class="feat-list">
+          <div class="feat-item">
+            <div class="feat-icon fi-blue">💲</div>
+            <div><div class="feat-title">Price information</div><div class="feat-desc">Get approximate pricing in Philippine Peso so you can plan your medicine budget easily.</div></div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon fi-cyan">📋</div>
+            <div><div class="feat-title">Uses &amp; dosage</div><div class="feat-desc">Learn what the drug treats, the recommended dose, and how to take it properly.</div></div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon fi-red">⚠️</div>
+            <div><div class="feat-title">Side effects &amp; warnings</div><div class="feat-desc">Know the risks and when to stop the medicine and see a doctor immediately.</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head card-head-blue">
+            <span class="card-head-icon">🤖</span>
+            <span class="card-head-title">AI Drug Information</span>
+          </div>
+          <div class="card-body">
+            <div class="search-row">
+              <input type="text" class="inp" id="drug-q" placeholder="Enter drug name, e.g. Paracetamol..." onkeydown="if(event.key==='Enter')searchDrug()"/>
+              <button class="btn btn-blue btn-sm" id="search-btn" onclick="searchDrug()" style="border-radius:var(--rsm)">Search</button>
+            </div>
+            <div class="dpills">
+              <button class="dp" onclick="setDrug('Paracetamol')">Paracetamol</button>
+              <button class="dp" onclick="setDrug('Amoxicillin')">Amoxicillin</button>
+              <button class="dp" onclick="setDrug('Mefenamic Acid')">Mefenamic Acid</button>
+              <button class="dp" onclick="setDrug('Losartan')">Losartan</button>
+              <button class="dp" onclick="setDrug('Metformin')">Metformin</button>
+              <button class="dp" onclick="setDrug('Ascorbic Acid')">Ascorbic Acid</button>
+            </div>
+            <div class="result-box" id="drug-result">Results will appear here after you search a drug name above.</div>
+            <div class="notice n-warn" style="margin-top:14px">⚠️ General information only. Always consult a licensed pharmacist or doctor before taking any medication.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTION CHECKER -->
+<section class="section bg-soft" id="interaction">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-head card-head-red">
+            <span class="card-head-icon">⚠️</span>
+            <span class="card-head-title">Drug Interaction Checker</span>
+          </div>
+          <div class="card-body">
+            <p style="font-size:14px;color:var(--muted);margin-bottom:16px;font-weight:500">Enter at least 2 drugs to check for dangerous combinations.</p>
+            <div class="drug-rows" id="drug-rows">
+              <div class="drug-row-wrap">
+                <input type="text" class="inp" placeholder="Drug 1 — e.g. Aspirin"/>
+                <button class="icon-btn ib-add" onclick="addDrug()" title="Add drug">+</button>
+              </div>
+              <div class="drug-row-wrap">
+                <input type="text" class="inp" placeholder="Drug 2 — e.g. Warfarin"/>
+                <button class="icon-btn ib-del" onclick="removeDrug(this)" title="Remove">×</button>
+              </div>
+            </div>
+            <button class="btn btn-red btn-full" id="check-btn" onclick="checkDrugs()" style="border-radius:var(--rsm);margin-bottom:14px">Check Interactions</button>
+            <div id="interact-out"></div>
+            <div class="notice n-warn">⚠️ For reference only. Always consult your pharmacist or doctor, especially for prescription drugs.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Feature 02</div>
+        <h2 class="title">Check drug interactions instantly</h2>
+        <p class="lead">Taking multiple medications? Our AI instantly flags dangerous combinations — a safety feature most pharmacy websites don't have.</p>
+        <div class="feat-list">
+          <div class="feat-item">
+            <div class="feat-icon fi-red">🚫</div>
+            <div><div class="feat-title">Dangerous combinations flagged</div><div class="feat-desc">Catch life-threatening drug interactions before they cause harm to you or your patient.</div></div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon fi-blue">⚡</div>
+            <div><div class="feat-title">Results in seconds</div><div class="feat-desc">No complicated databases. Just type the drug names and get a clear answer instantly.</div></div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon fi-grn">✅</div>
+            <div><div class="feat-title">Check up to 5 drugs at once</div><div class="feat-desc">Add multiple medicines and see all possible interaction pairs analyzed at once.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVOICE -->
+<section class="section" id="invoice">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow" style="justify-content:center">Feature 03</div>
+      <h2 class="title" style="text-align:center">Instant invoice generator</h2>
+      <p class="lead" style="margin:0 auto;text-align:center;color:var(--muted)">Fill in customer details and medicines, then generate a professional printable pharmacy receipt — no app required.</p>
+    </div>
+    <div class="inv-grid">
+      <div class="card">
+        <div class="card-head card-head-dark">
+          <span class="card-head-icon">📄</span>
+          <span class="card-head-title">Invoice Details</span>
+        </div>
+        <div class="card-body">
+          <div class="fg2">
+            <div class="fg"><label class="lbl">Customer Name</label><input type="text" class="inp" id="inv-customer" placeholder="Juan Dela Cruz"/></div>
+            <div class="fg"><label class="lbl">Invoice #</label><input type="text" class="inp" id="inv-num" placeholder="INV-0001"/></div>
+          </div>
+          <div class="fg2" style="margin-bottom:18px">
+            <div class="fg"><label class="lbl">Date</label><input type="date" class="inp" id="inv-date"/></div>
+            <div class="fg"><label class="lbl">Pharmacist / Cashier</label><input type="text" class="inp" id="inv-cashier" placeholder="Maria Santos, RPh"/></div>
+          </div>
+          <label class="lbl" style="margin-bottom:10px">Medicine Items</label>
+          <div class="items-head"><span>Medicine</span><span>Qty</span><span>Price (₱)</span><span></span></div>
+          <div id="inv-rows">
+            <div class="item-row">
+              <input type="text" class="inp" placeholder="Medicine name"/>
+              <input type="number" class="inp" placeholder="1" min="1" oninput="calcTotal()"/>
+              <input type="number" class="inp" placeholder="0.00" step="0.01" oninput="calcTotal()"/>
+              <button class="del-btn" onclick="delItem(this)">×</button>
+            </div>
+          </div>
+          <button class="add-item-btn" onclick="addItem()">＋ Add medicine</button>
+          <div class="total-bar"><span class="total-lbl">Total Amount</span><span class="total-val" id="inv-total">₱0.00</span></div>
+          <button class="btn btn-blue btn-full" onclick="genInvoice()" style="border-radius:var(--rsm)">🖨️ Generate Invoice</button>
+        </div>
+      </div>
+      <div id="inv-preview">
+        <div class="inv-ph">
+          <div class="inv-ph-icon">🧾</div>
+          <div class="inv-ph-title">Invoice preview</div>
+          <div class="inv-ph-sub">Fill out the form and click Generate Invoice to see your receipt here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px">
+          <span style="width:20px;height:2px;background:rgba(255,255,255,.5);border-radius:2px;display:inline-block"></span>We're Here For You
+        </div>
+        <h2 class="contact-title">Still need help? Talk to a real pharmacist</h2>
+        <p class="lead-w">Our licensed pharmacists are ready to answer your questions. No appointment needed — just click and chat.</p>
+        <div class="store-info">
+          <div class="si">🕒 Mon–Sat: 8:00 AM – 8:00 PM</div>
+          <div class="si">📍 Citidrug 2-in-1 Drugstore, Philippines</div>
+          <div class="si">📞 (02) 8000-0000 <span style="opacity:.4;font-size:12px">(replace with your number)</span></div>
+        </div>
+      </div>
+      <div>
+        <button class="big-chat" onclick="openChat()">💬 Start Live Chat with Pharmacist</button>
+        <div class="contact-cards">
+          <a class="contact-card" href="/cdn-cgi/l/email-protection#c5ada0a9a9aa85a6acb1aca1b7b0a2eba6aaa8">
+            <div class="c-icon">📧</div>
+            <div><div class="c-title">Email Us</div><div class="c-sub"><span class="__cf_email__" data-cfemail="19717c757576597a706d707d6b6c7e377a7674">[email&#160;protected]</span> — reply within 24 hours</div></div>
+          </a>
+          <a class="contact-card" href="tel:028000000">
+            <div class="c-icon">📞</div>
+            <div><div class="c-title">Call Us</div><div class="c-sub">(02) 8000-0000 — Monday to Saturday</div></div>
+          </a>
+          <a class="contact-card" href="https://m.me/citidrug" target="_blank">
+            <div class="c-icon">📱</div>
+            <div><div class="c-title">Facebook Messenger</div><div class="c-sub">Message us on Facebook anytime</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="fbrand">Citidrug 2-in-1 Drugstore</div>
+        <div class="fdesc">Your trusted 2-in-1 pharmacy for generics and branded medicines. Quality drugs, honest prices, real pharmacists — always here when you need us.</div>
+      </div>
+      <div>
+        <div class="fcol-title">Quick Links</div>
+        <ul class="fcol-links">
+          <li><a href="#search">Drug Search</a></li>
+          <li><a href="#interaction">Interaction Checker</a></li>
+          <li><a href="#invoice">Invoice Generator</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcol-title">Resources</div>
+        <ul class="fcol-links">
+          <li><a href="#">Medicine Catalog</a></li>
+          <li><a href="#">Generics vs Branded</a></li>
+          <li><a href="#">Proper Storage Tips</a></li>
+          <li><a href="#">Drug Safety Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcol-title">Legal</div>
+        <ul class="fcol-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer"><strong>Medical Disclaimer:</strong> Citidrug 2-in-1 Drugstore provides drug information for educational purposes only. AI responses are not a substitute for professional medical advice, diagnosis, or treatment. Always consult a licensed pharmacist or physician before starting, stopping, or changing any medication.</div>
+    <div class="footer-bottom">
+      <span class="ft">© 2025 Citidrug 2-in-1 Drugstore. All rights reserved. Built with ❤️ for Filipino families.</span>
+      <span class="ft">Powered by AI · Hosted free on GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<!--
+  LIVE CHAT SETUP (Tawk.to — Free)
+  1. Go to https://www.tawk.to — create a free account
+  2. Create a property: "Citidrug 2-in-1 Drugstore"
+  3. Copy your embed script and paste it here (replace the IDs below)
+  4. Uncomment the script block
+-->
+<!--
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/YOUR_PROPERTY_ID/YOUR_WIDGET_ID';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+-->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+let APIKEY = localStorage.getItem('cds_key') || '';
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (APIKEY) { document.getElementById('api-key-input').value = APIKEY; setOk(); }
+  document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('inv-num').value = 'INV-' + Date.now().toString().slice(-5);
+  calcTotal();
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+function toggleNav() {
+  const ul = document.getElementById('nav-links');
+  const open = ul.style.display === 'flex';
+  ul.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:#fff;padding:20px 28px;gap:18px;border-bottom:1px solid var(--border);z-index:998;box-shadow:0 8px 24px rgba(0,0,0,0.10)';
+}
+
+function saveKey() {
+  const v = document.getElementById('api-key-input').value.trim();
+  if (!v || v.length < 20) { alert('Please paste your full API key first.'); return; }
+  APIKEY = v; localStorage.setItem('cds_key', v); setOk();
+}
+function setOk() {
+  const el = document.getElementById('api-status');
+  el.textContent = '✅ API key saved — AI features are now active!';
+  el.className = 'api-lbl ok'; setTimeout(()=>{document.getElementById('api-bar').style.display='none'; document.querySelector('.navbar').style.top='0'; document.querySelector('.hero').style.paddingTop='70px';}, 1500);
+}
+
+async function claude(prompt, max=900) {
+  if (!APIKEY) return '⚠️ Please enter your Anthropic API key in the yellow bar at the top.\n\nGet a free key at: console.anthropic.com';
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': APIKEY,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: max, messages: [{ role: 'user', content: prompt }] })
+  });
+  if (!res.ok) { const e = await res.json().catch(()=>({})); throw new Error(e.error?.message || 'API error ' + res.status); }
+  const d = await res.json();
+  return d.content?.[0]?.text || 'No response.';
+}
+
+function showLoading(el, color) {
+  el.innerHTML = `<div class="loading-row"><div class="spinner" style="border-top-color:${color||'var(--blue)'}"></div><span>Getting information...</span></div>`;
+}
+
+// HERO SEARCH
+function heroSet(n) { document.getElementById('hero-q').value = n; heroSearch(); }
+async function heroSearch() {
+  const q = document.getElementById('hero-q').value.trim(); if (!q) return;
+  const el = document.getElementById('hero-result');
+  el.style.display = 'block';
+  el.innerHTML = '<div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75)"><div class="spinner" style="border-color:rgba(255,255,255,.3);border-top-color:#fff;width:16px;height:16px;border-width:2px"></div>Searching...</div>';
+  try {
+    const ans = await claude(`You are a helpful pharmacy assistant for Citidrug 2-in-1 Drugstore in the Philippines. Give a brief summary (max 90 words) about "${q}": what it treats, typical Philippine price in ₱, and one key warning. Simple and clear.`);
+    el.innerHTML = ans.replace(/\n/g,'<br>');
+  } catch(e) { el.innerHTML = '⚠️ ' + e.message; }
+}
+
+// DRUG SEARCH
+function setDrug(n) { document.getElementById('drug-q').value = n; searchDrug(); }
+async function searchDrug() {
+  const drug = document.getElementById('drug-q').value.trim();
+  if (!drug) { alert('Please enter a drug name.'); return; }
+  const btn = document.getElementById('search-btn');
+  const el = document.getElementById('drug-result');
+  btn.disabled = true; btn.textContent = 'Searching...';
+  el.className = 'result-box'; showLoading(el);
+  try {
+    const ans = await claude(
+      `You are a knowledgeable pharmacy assistant for Citidrug 2-in-1 Drugstore in the Philippines. A customer asks about "${drug}". Provide:\n\n` +
+      `💊 Name: [brand name (generic name)]\n🏥 Uses: [conditions it treats]\n📏 Dosage: [standard adult dose]\n` +
+      `💲 Price in PH: [typical ₱ price range]\n⚠️ Side Effects: [2-3 most common]\n🚫 Warnings: [key precautions]\n` +
+      `📋 Type: [OTC or Prescription Required]\n\nEnd with a reminder to consult a pharmacist. Keep each point concise.`
+    , 1000);
+    el.innerHTML = ans.replace(/\n/g,'<br>');
+  } catch(e) { el.innerHTML = '⚠️ Error: ' + e.message; }
+  btn.disabled = false; btn.textContent = 'Search';
+}
+
+// INTERACTION CHECKER
+function addDrug() {
+  const rows = document.querySelectorAll('#drug-rows .drug-row-wrap');
+  if (rows.length >= 5) { alert('Maximum 5 drugs at once.'); return; }
+  const d = document.createElement('div'); d.className = 'drug-row-wrap';
+  d.innerHTML = `<input type="text" class="inp" placeholder="Drug ${rows.length+1}"/><button class="icon-btn ib-del" onclick="removeDrug(this)">×</button>`;
+  document.getElementById('drug-rows').appendChild(d);
+}
+function removeDrug(btn) {
+  if (document.querySelectorAll('#drug-rows .drug-row-wrap').length <= 2) return;
+  btn.closest('.drug-row-wrap').remove();
+}
+async function checkDrugs() {
+  const drugs = Array.from(document.querySelectorAll('#drug-rows .inp')).map(i=>i.value.trim()).filter(Boolean);
+  if (drugs.length < 2) { alert('Enter at least 2 drug names.'); return; }
+  const btn = document.getElementById('check-btn');
+  const el = document.getElementById('interact-out');
+  btn.disabled = true; btn.textContent = 'Checking...';
+  el.style.display = 'block';
+  el.innerHTML = '<div class="result-box"><div class="loading-row"><div class="spinner" style="border-top-color:var(--red)"></div>Analyzing combinations...</div></div>';
+  try {
+    const ans = await claude(
+      `You are a clinical pharmacist AI for Citidrug 2-in-1 Drugstore. Check interactions between: ${drugs.join(', ')}.\n` +
+      `For each drug pair state: ✅ Safe / ⚠️ Minor Risk / 🚫 Dangerous, explain the interaction briefly, and state what to do.\n` +
+      `End with an overall recommendation. Use plain language.`
+    , 900);
+    const danger = /dangerous|🚫|serious risk|contraindicated/i.test(ans);
+    el.innerHTML = `<div class="${danger?'res-danger':'res-safe'}">${ans.replace(/\n/g,'<br>')}</div>`;
+  } catch(e) { el.innerHTML = `<div class="result-box">⚠️ Error: ${e.message}</div>`; }
+  btn.disabled = false; btn.textContent = 'Check Interactions';
+}
+
+// INVOICE
+function addItem() {
+  const d = document.createElement('div'); d.className = 'item-row';
+  d.innerHTML = `<input type="text" class="inp" placeholder="Medicine name"/><input type="number" class="inp" placeholder="1" min="1" oninput="calcTotal()"/><input type="number" class="inp" placeholder="0.00" step="0.01" oninput="calcTotal()"/><button class="del-btn" onclick="delItem(this)">×</button>`;
+  document.getElementById('inv-rows').appendChild(d);
+}
+function delItem(btn) {
+  if (document.querySelectorAll('#inv-rows .item-row').length <= 1) return;
+  btn.closest('.item-row').remove(); calcTotal();
+}
+function calcTotal() {
+  let t = 0;
+  document.querySelectorAll('#inv-rows .item-row').forEach(r => {
+    const i = r.querySelectorAll('input');
+    t += (parseFloat(i[1].value)||0) * (parseFloat(i[2].value)||0);
+  });
+  document.getElementById('inv-total').textContent = '₱' + t.toFixed(2);
+  return t;
+}
+function genInvoice() {
+  const customer = document.getElementById('inv-customer').value || 'Walk-in Customer';
+  const num = document.getElementById('inv-num').value || 'INV-001';
+  const date = document.getElementById('inv-date').value;
+  const cashier = document.getElementById('inv-cashier').value || 'Pharmacist';
+  let rows='', sub=0;
+  document.querySelectorAll('#inv-rows .item-row').forEach(r => {
+    const i = r.querySelectorAll('input');
+    const n=i[0].value||'—', q=parseFloat(i[1].value)||0, p=parseFloat(i[2].value)||0, ln=q*p;
+    sub+=ln;
+    rows+=`<tr><td>${n}</td><td style="text-align:center">${q}</td><td style="text-align:right">₱${p.toFixed(2)}</td><td style="text-align:right">₱${ln.toFixed(2)}</td></tr>`;
+  });
+  const vat=sub*.12, total=sub+vat;
+  const dDate = date ? new Date(date+'T00:00:00').toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'}) : new Date().toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('inv-preview').innerHTML = `
+  <div class="inv-inner">
+    <div class="inv-top">
+      <div><div class="inv-bname">Citidrug 2-in-1 Drugstore</div><div class="inv-bsub">Generics &amp; Branded Medicines · Philippines</div></div>
+      <div class="inv-stamp">INVOICE</div>
+    </div>
+    <div class="inv-meta">
+      <div><div class="im-lbl">Billed To</div><div class="im-val">${customer}</div></div>
+      <div><div class="im-lbl">Invoice #</div><div class="im-val">${num}</div></div>
+      <div><div class="im-lbl">Date</div><div class="im-val">${dDate}</div></div>
+      <div><div class="im-lbl">Served By</div><div class="im-val">${cashier}</div></div>
+    </div>
+    <table class="inv-tbl">
+      <thead><tr><th>Medicine</th><th style="text-align:center">Qty</th><th style="text-align:right">Unit Price</th><th style="text-align:right">Total</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="inv-sum">
+      <div class="is-row"><span>Subtotal</span><span>₱${sub.toFixed(2)}</span></div>
+      <div class="is-row"><span>VAT (12%)</span><span>₱${vat.toFixed(2)}</span></div>
+      <div class="is-total"><span>Total Amount</span><span>₱${total.toFixed(2)}</span></div>
+    </div>
+    <div class="inv-foot">Thank you for choosing Citidrug 2-in-1 Drugstore 💊<br>(02) 8000-0000 · hello@citidrug.com</div>
+    <button class="btn btn-out btn-full" style="margin-top:18px;border-radius:var(--rsm)" onclick="window.print()">🖨️ Print Invoice</button>
+  </div>`;
+}
+
+// CHAT
+function openChat() {
+  if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) { Tawk_API.maximize()
